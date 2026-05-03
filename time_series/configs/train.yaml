@@ -1,0 +1,31 @@
+data:
+  path: time_series/data/sample_demand.csv
+  timestamp_col: ds
+  target_col: y
+  exogenous_columns:
+    - promo
+    - temperature
+  frequency: D
+
+feature:
+  lags: [1, 7, 14]
+  rolling_windows: [7, 14]
+  add_day_of_week: true
+  add_day_of_month: true
+  add_month: true
+  fill_missing_exogenous: true
+
+training:
+  horizon: 14
+  experiment_name: demand-forecast-demo
+  tracking_uri: file:./mlruns
+  models:
+    - baseline
+    - linear_regression
+    - random_forest
+    - prophet
+  primary_metric: mae
+  run_name_prefix: demand
+  register_best_model: false
+  output_dir: artifacts/train
+

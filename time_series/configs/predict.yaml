@@ -1,0 +1,11 @@
+predict:
+  model_uri: runs:/REPLACE_WITH_RUN_ID/model
+  input_path: time_series/data/sample_demand_inference.csv
+  output_path: artifacts/predict/predictions.csv
+  tracking_uri: file:./mlruns
+  experiment_name: demand-forecast-inference
+  horizon: 14
+  frequency: D
+  log_to_mlflow: false
+  run_name: predict
+
